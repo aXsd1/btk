@@ -1,4 +1,5 @@
 <?php
+session_start();
 header('Content-Type: application/json');
 require_once 'connection.php';
 
@@ -38,7 +39,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($stmt) {
         $stmt->bind_param("ssss", $name, $surname, $email, $hashed_password);
         if ($stmt->execute()) {
-            echo json_encode(['status' => 'success', 'message' => 'Kayıt başarılı! Giriş yapabilirsiniz.']);
+            $_SESSION['user_id'] = $conn->insert_id;
+            $_SESSION['user_name'] = $name;
+            $_SESSION['user_level'] = 0;
+            echo json_encode(['status' => 'success', 'message' => 'Kayıt başarılı! Giriş yapılıyor...']);
         } else {
             echo json_encode(['status' => 'error', 'message' => 'Kayıt sırasında bir hata oluştu.']);
         }

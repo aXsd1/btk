@@ -41,27 +41,8 @@
 
         <!-- Events Section -->
         <section id="etkinlikler" class="events container">
-            <div class="events-grid">
-                <!-- Highlighted Event -->
-                <div class="event-card featured">
-                    <span class="date-bubble">26 EKİM</span>
-                    <h3>KENTSEL BAHÇECİLİK ATÖLYESİ</h3>
-                    <p>Şehrin ortasında doğayla buluşmaya hazır mısınız? Bu atölyede balkonunuzda veya küçük bahçenizde nasıl kendi sebzelerinizi yetiştireceğinizi öğreneceksiniz. Toprakla temas ederek stres atın ve komünitemizin diğer üyeleriyle sürdürülebilir bir yaşam üzerine sohbet edin.</p>
-                </div>
-                
-                <!-- Smaller Events -->
-                <div class="small-events">
-                    <div class="small-event-card">
-                        <span class="date-bubble">2 KASIM</span>
-                        <h3>HİKAYE ANLATIMI GECESİ</h3>
-                        <p>Şehrin gizli kahramanlarının ilham verici hikayelerini dinleyin ve kendi deneyimlerinizi paylaşın.</p>
-                    </div>
-                    <div class="small-event-card">
-                        <span class="date-bubble">15 KASIM</span>
-                        <h3>YARATICI KODLAMA BULUŞMASI</h3>
-                        <p>Teknoloji ve sanatı bir araya getiren bu etkinlikte, dijital üretim pratiklerini keşfedin.</p>
-                    </div>
-                </div>
+            <div class="events-grid" id="dynamic-events-grid">
+                <!-- JS ile dolacak -->
             </div>
             <div class="view-all-container">
                 <a href="#" class="btn btn-outline">TÜMÜNÜ GÖR</a>
@@ -139,5 +120,6 @@
         </div>
     </footer>
 
+    <script src="assets/js/events.js"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     if (data.status === "success") {
                         alert(data.message);
-                        window.location.href = "index.html"; // Yönlendirme
+                        window.location.href = "profile.php"; // Profil sayfasına yönlendir
                     } else {
                         alert(data.message);
                         submitBtn.disabled = false;
@@ -76,10 +76,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
 
                     const data = await response.json();
-
+                    
                     if (data.status === "success") {
                         alert(data.message);
-                        window.location.href = "login.html"; // Başarılı kayıttan sonra login'e atar
+                        window.location.href = "profile.php"; // Başarılı kayıttan sonra profile atar
                     } else {
                         alert(data.message);
                         submitBtn.disabled = false;

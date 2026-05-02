@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         if ($row = $result->fetch_assoc()) {
             // Check plain text match or hashed match
-            if ($password === $row['password'] || password_verify($password, $row['password'])) {
+            if (password_verify($password, $row['password'])) {
                 $_SESSION['user_id'] = $row['id'];
                 $_SESSION['user_name'] = $row['name'];
                 $_SESSION['user_level'] = $row['level'];

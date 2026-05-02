@@ -1,0 +1,90 @@
+@import url("root.css");
+
+.profile-container {
+    margin-top: 40px;
+    margin-bottom: 80px;
+}
+.profile-header {
+    background: linear-gradient(135deg, var(--color-teal), var(--color-teal-darker));
+    color: white;
+    padding: 40px;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    background: var(--color-coral);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    font-weight: 800;
+    font-family: var(--font-heading);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-transform: uppercase;
+}
+.profile-info h1 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    margin-bottom: 4px;
+}
+.profile-info p {
+    opacity: 0.8;
+    font-size: 16px;
+}
+.profile-body {
+    background: white;
+    padding: 40px;
+    border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(10, 147, 150, 0.1);
+    border-top: none;
+}
+.profile-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+.detail-item {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid #e0e0e0;
+}
+.detail-item span {
+    display: block;
+    font-size: 13px;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.detail-item strong {
+    font-size: 18px;
+    color: var(--color-teal-darker);
+    font-family: var(--font-primary);
+}
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: var(--border-radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--color-coral);
+    color: white;
+    text-transform: uppercase;
+}
+.badge.admin {
+    background: var(--color-teal-dark);
+}
+.logout-btn {
+    display: inline-block;
+    margin-top: 20px;
+}
