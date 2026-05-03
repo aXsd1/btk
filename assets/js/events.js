@@ -29,14 +29,22 @@ function renderEvents(events) {
 
     // İlk etkinlik her zaman 'featured' (büyük) olacak
     const featured = events[0];
-    const featuredUrl = featured.event_page && featured.event_page.trim() !== '' ? featured.event_page : '#';
+    let featuredUrl = featured.event_page && String(featured.event_page).trim() !== '' ? String(featured.event_page).trim() : '#';
+    if (featuredUrl.startsWith('/')) featuredUrl = featuredUrl.substring(1);
     
+    let imgHtml = '';
+    if (featured.event_url && String(featured.event_url).trim() !== '') {
+        imgHtml = `<img src="assets/img/${featured.event_url}" alt="${featured.event_name}" style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px; margin-bottom: 20px;">`;
+    }
+
     let html = `
         <!-- Highlighted Event -->
-        <div class="event-card featured" onclick="window.location.href='${featuredUrl}'" style="cursor:pointer; position:relative; overflow:hidden;">
+        <div class="event-card featured" style="position:relative; overflow:hidden; display:flex; flex-direction:column;">
+            ${imgHtml}
             <span class="date-bubble">${featured.formatted_date}</span>
             <h3>${featured.event_name.toUpperCase()}</h3>
-            <p>${featured.event_des}</p>
+            <p style="flex-grow:1; margin-bottom: 20px;">${featured.event_des}</p>
+            <a href="${featuredUrl}" class="btn btn-outline" style="align-self:flex-start; text-decoration:none;">Sayfayı Ziyaret Et</a>
         </div>
     `;
     
@@ -45,12 +53,14 @@ function renderEvents(events) {
         html += `<div class="small-events">`;
         for (let i = 1; i < events.length; i++) {
             const small = events[i];
-            const smallUrl = small.event_page && small.event_page.trim() !== '' ? small.event_page : '#';
+            let smallUrl = small.event_page && String(small.event_page).trim() !== '' ? String(small.event_page).trim() : '#';
+            if (smallUrl.startsWith('/')) smallUrl = smallUrl.substring(1);
             html += `
-                <div class="small-event-card" onclick="window.location.href='${smallUrl}'" style="cursor:pointer;">
+                <div class="small-event-card" style="display:flex; flex-direction:column;">
                     <span class="date-bubble">${small.formatted_date}</span>
                     <h3>${small.event_name.toUpperCase()}</h3>
-                    <p>${small.event_des}</p>
+                    <p style="flex-grow:1; margin-bottom: 15px;">${small.event_des}</p>
+                    <a href="${smallUrl}" class="btn btn-outline" style="align-self:flex-start; padding:6px 12px; font-size:14px; text-decoration:none;">Ziyaret Et</a>
                 </div>
             `;
         }

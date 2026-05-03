@@ -48,6 +48,9 @@ header {
   font-weight: bold;
   font-size: 20px;
 }
+.logo-icon img {
+  width: 100%
+}
 
 .logo-text {
   font-family: var(--font-heading);
@@ -138,7 +141,7 @@ nav a:hover::after {
 }
 
 .hero-banner {
-  background-image: url('../img/hero_rooftop.png');
+  background-image: url('../img/btk_ekip.jpg');
   background-size: cover;
   background-position: center;
   height: 500px;

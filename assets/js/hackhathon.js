@@ -1,4 +1,5 @@
 let currentProjectId = null;
+let isLoggedIn = false;
 
 document.addEventListener("DOMContentLoaded", () => {
     fetchProjects();
@@ -10,6 +11,7 @@ async function fetchProjects() {
         const data = await response.json();
         
         if (data.status === 'success') {
+            isLoggedIn = data.is_logged_in;
             renderProjects(data.data);
         } else {
             console.error("Projeler alınamadı:", data.message);
@@ -31,7 +33,7 @@ function renderProjects(projects) {
     projects.forEach(p => {
         const card = document.createElement('div');
         card.className = 'card';
-        card.onclick = () => openModal(p.id, p.project_name, p.team, p.project_des, p.github, p.video_url, p.project_url, p.team_member_names);
+        card.onclick = () => openModal(p.id, p.project_name, p.team, p.project_des, p.github, p.video_url, p.project_url, p.team_member_names, p.has_voted);
         
         let imgHtml = '';
         if (p.project_url && p.project_url.trim() !== '') {
@@ -60,7 +62,7 @@ const mLinks = document.getElementById('m-links');
 const mTeamMembersList = document.getElementById('m-team-members-list');
 const mTeamMembersBox = document.getElementById('m-team-members-box');
 
-function openModal(id, title, team, desc, github, video_url, project_url, team_members_names) {
+function openModal(id, title, team, desc, github, video_url, project_url, team_members_names, has_voted) {
     currentProjectId = id;
     mTitle.innerText = title.toUpperCase();
     mTeam.innerText = 'TAKIM: ' + team.toUpperCase();
@@ -111,6 +113,24 @@ function openModal(id, title, team, desc, github, video_url, project_url, team_m
 
     if (mLinks.innerHTML === '') {
         mLinks.innerHTML = `<span style="color:var(--text-muted);">Bağlantı eklenmemiş.</span>`;
+    }
+
+    const rateBtn = document.getElementById('rate-btn');
+    if (!isLoggedIn) {
+        rateBtn.innerText = "Puan vermek için giriş yap";
+        rateBtn.onclick = () => { window.location.href = '../login.html'; };
+        rateBtn.style.opacity = "0.7";
+        rateBtn.style.cursor = "pointer";
+    } else if (has_voted) {
+        rateBtn.innerText = "Zaten oy verdiniz";
+        rateBtn.onclick = null;
+        rateBtn.style.opacity = "0.5";
+        rateBtn.style.cursor = "not-allowed";
+    } else {
+        rateBtn.innerText = "Projeyi Puanla";
+        rateBtn.onclick = openRatingModal;
+        rateBtn.style.opacity = "1";
+        rateBtn.style.cursor = "pointer";
     }
 
     modal.classList.add('active');
@@ -206,6 +226,14 @@ if (ratingModal) {
             if (data.status === 'success') {
                 alert('Puanlar başarıyla kaydedildi!');
                 closeRatingModal();
+                const rateBtn = document.getElementById('rate-btn');
+                if (rateBtn) {
+                    rateBtn.innerText = "Zaten oy verdiniz";
+                    rateBtn.onclick = null;
+                    rateBtn.style.opacity = "0.5";
+                    rateBtn.style.cursor = "not-allowed";
+                }
+                fetchProjects();
             } else {
                 alert('Hata: ' + data.message);
             }
