@@ -1,3 +1,30 @@
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.innerText = message;
+    toast.style.position = 'fixed';
+    toast.style.top = '20px';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.padding = '15px 25px';
+    toast.style.borderRadius = '5px';
+    toast.style.color = '#fff';
+    toast.style.fontWeight = 'bold';
+    toast.style.zIndex = '9999';
+    toast.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+    toast.style.transition = 'opacity 0.3s, top 0.3s';
+    toast.style.opacity = '0';
+    toast.style.backgroundColor = type === 'success' ? '#28a745' : '#dc3545';
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => { toast.style.opacity = '1'; }, 10);
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.top = '0px';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
 let currentProjectId = null;
 let isLoggedIn = false;
 
@@ -224,7 +251,7 @@ if (ratingModal) {
 
             const data = await response.json();
             if (data.status === 'success') {
-                alert('Puanlar başarıyla kaydedildi!');
+                showToast('Puanlar başarıyla kaydedildi!', 'success');
                 closeRatingModal();
                 const rateBtn = document.getElementById('rate-btn');
                 if (rateBtn) {
@@ -235,11 +262,11 @@ if (ratingModal) {
                 }
                 fetchProjects();
             } else {
-                alert('Hata: ' + data.message);
+                showToast('Hata: ' + data.message, 'error');
             }
         } catch (error) {
             console.error("Rating error:", error);
-            alert('Puan gönderilirken bir hata oluştu.');
+            showToast('Puan gönderilirken bir hata oluştu.', 'error');
         }
     });
 }

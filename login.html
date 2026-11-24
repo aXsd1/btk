@@ -1,26 +1,28 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="tr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="assets/img/btk_logo.jpg">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/login.css">
-    <title>Login - Baston Team Kuy</title>
+    <title>Giriş Yap - KBÜ BTK</title>
 </head>
 
 <body>
     <main class="login-main container">
         <div class="login-card">
             <div class="login-header">
-                <h1>Giriş Yap</h1>
-                <p>Hesabınıza giriş yaparak devam edin</p>
+                <a href="index.html" style="text-decoration:none; color:var(--color-teal); font-weight:700; font-size:13px; display:inline-block; margin-bottom:10px;">← Ana Sayfaya Dön</a>
+                <h1>KBÜ BTK Giriş</h1>
+                <p>Kulüp hesabınıza giriş yaparak devam edin</p>
             </div>
             
             <form action="#" method="POST">
                 <div class="form-group">
                     <label for="email">E-posta Adresi</label>
-                    <input type="email" id="email" class="form-control" placeholder="[EMAIL_ADDRESS]" required>
+                    <input type="email" id="email" class="form-control" placeholder="ornek@kbubtk.org" required>
                 </div>
                 
                 <div class="form-group">
@@ -33,14 +35,14 @@
                         <input type="checkbox">
                         <span>Beni Hatırla</span>
                     </label>
-                    <a href="#" class="forgot-password">Şifremi Unuttum?</a>
+                    <a href="index.html#iletisim" class="forgot-password">Yardım Al</a>
                 </div>
                 
                 <button type="submit" class="btn btn-primary btn-block">GİRİŞ YAP</button>
             </form>
             
             <div class="login-footer">
-                Üye değil misiniz? <a href="register.html">Üye Olun</a>
+                Kulüp üyesi değil misiniz? <a href="register.html">Üye Olun</a>
             </div>
         </div>
     </main>

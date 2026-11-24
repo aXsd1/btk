@@ -3,27 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Komünite Hub - Şehrini Bağla, Topluluğunu Kur</title>
-    <meta name="description" content="Kentsel buluşmaları keşfet ve topluluğunu kur.">
+    <title>KBÜ BTK - Bilişim Teknolojileri ve Yazılım Kulübü</title>
+    <meta name="description" content="Karabük Üniversitesi Bilişim Teknolojileri ve Yazılım Kulübü (KBÜ BTK) resmi web sitesi. Etkinlikler, birimler ve üyelik.">
+    <link rel="icon" type="image/jpeg" href="assets/img/btk_logo.jpg">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
     <header class="container">
         <div class="header-inner">
-            <a href="#" class="logo">
-                <div class="logo-icon"><img src="assets/img/btk_logo.jpg" alt="" srcset=""></div>
-                <div class="logo-text">Bilişim Teknolojileri ve Yazılım Kulübü</div>
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><img src="assets/img/btk_logo.jpg" alt="KBÜ BTK Logo"></div>
+                <div class="logo-text">KBÜ BTK</div>
             </a>
             <nav>
                 <ul>
                     <li><a href="#">Ana Sayfa</a></li>
                     <li><a href="#etkinlikler">Etkinlikler</a></li>
                     <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#birimler">Birimler</a></li>
                     <li><a href="#iletisim">İletişim</a></li>
                 </ul>
             </nav>
-            <a href="profile.php" class="btn btn-primary">Giriş Yap</a>
+            <div class="header-actions" id="header-auth-actions">
+                <a href="register.html" class="btn btn-outline">Üye Ol</a>
+                <a href="login.html" class="btn btn-primary">Giriş Yap</a>
+            </div>
         </div>
     </header>
 
@@ -32,20 +37,46 @@
         <section class="hero container">
             <div class="hero-banner">
                 <div class="hero-content">
-                    <h1>TEKNOLOJİYİ KEŞFET,<br>KENDİNİ GELİŞTİR.</h1>
-                    <p>Senin gibi düşünen insanlarla tanış, bir sonraki kentsel buluşmayı keşfet.</p>
-                    <a href="#etkinlikler" class="btn btn-primary">Buluşmaları Keşfet</a>
+                    <span class="hero-tag">@kbubtk • Karabük Üniversitesi</span>
+                    <h1>BİLİŞİM, TEKNOLOJİ VE<br>YAZILIM TUTKUNLARI</h1>
+                    <p>KBÜ Bilişim Teknolojileri ve Yazılım Kulübü; eğitimler, teknik etkinlikler, kariyer buluşmaları ve sosyal aktivitelerle geleceği birlikte kodluyor.</p>
+                    <div class="hero-buttons">
+                        <a href="#etkinlikler" class="btn btn-primary">Etkinlikleri Keşfet</a>
+                        <a href="register.html" class="btn btn-hero-outline">Kulübe Üye Ol</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-pill">
+                    <strong>1.115+</strong>
+                    <span>Instagram Takipçisi</span>
+                </div>
+                <div class="stat-pill">
+                    <strong>189+</strong>
+                    <span>Paylaşım &amp; Etkinlik</span>
+                </div>
+                <div class="stat-pill">
+                    <strong>5 Birim</strong>
+                    <span>Aktif Çalışma Ekibi</span>
+                </div>
+                <div class="stat-pill">
+                    <strong>ÜNİDES &amp; Siber Vatan</strong>
+                    <span>Stratejik İş Birlikleri</span>
                 </div>
             </div>
         </section>
 
         <!-- Events Section -->
         <section id="etkinlikler" class="events container">
+            <div class="section-heading">
+                <h2>Etkinliklerimiz</h2>
+                <p>Siber Güvenlik atölyelerinden uluslararası konferanslara, hackathonlardan tanışma kahvaltılarına KBÜ BTK takvimi.</p>
+            </div>
             <div class="events-grid" id="dynamic-events-grid">
                 <!-- JS ile dolacak -->
             </div>
             <div class="view-all-container">
-                <a href="#" class="btn btn-outline">TÜMÜNÜ GÖR</a>
+                <button type="button" id="toggle-all-events-btn" class="btn btn-outline">TÜMÜNÜ GÖR</button>
             </div>
         </section>
 
@@ -63,7 +94,73 @@
                         <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
-                <p>Komünite Hub, şehir yaşamının dinamizmi içinde bireylerin bir araya gelmesini, fikir paylaşımında bulunmasını ve ortak ilgi alanları etrafında yeni bağlar kurmasını amaçlayan yenilikçi bir platformdur. Amacımız, beton bloklar arasında kaybolan insan ilişkilerini canlandırmak ve kentsel sinerjiyi ortaya çıkarmaktır. Bizimle birlikte şehri yeniden keşfedin.</p>
+                <div>
+                    <p><strong>Karabük Üniversitesi Bilişim Teknolojileri ve Yazılım Kulübü (KBÜ BTK)</strong>, Karabük Üniversitesi ve Bilgisayar ve Bilişim Bilimleri Fakültesi'nin en köklü öğrenci topluluklarından biridir. Bilişim, teknoloji ve yazılım alanlarına ilgi duyan öğrencileri bir araya getirerek hem teknik yetkinliklerini hem de sosyal ağlarını güçlendirmeyi hedefler.</p>
+                    <p style="margin-top: 12px;">Siber Vatan Yetkinlik Merkezi ile düzenlediğimiz <em>Linux Eğitimi</em> ve <em>Siber Güvenlik Dünyasına Giriş</em> atölyeleri, Teknokent ve GSB destekli <em>BTK Hackathon 2026</em>, <em>11. Uluslararası Akıllı Şehirler Konferansı (SCA'26)</em> gönüllü organizasyonları, sektörel ziyaretler, <em>KBÜFEST</em> stant aktiviteleri ve geleneksel tanışma kahvaltılarımızla kampüste üretken bir teknoloji ekosistemi kuruyoruz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Units / Birimler Section -->
+        <section id="birimler" class="units container">
+            <div class="section-heading">
+                <h2>Kulüp Birimlerimiz</h2>
+                <p>Kulübümüz koordinasyon ve üretim süreçlerini 5 temel birim üzerinden yürütmektedir. Her birim kendi başkanı, başkan yardımcısı ve aktif üyeleriyle çalışır.</p>
+            </div>
+            <div class="units-grid">
+                <div class="unit-card">
+                    <div class="unit-number">01</div>
+                    <h3>Sosyal Medya Birimi</h3>
+                    <p>Kulüp etkinliklerinin duyurularını, afiş ve video tasarımlarını hazırlar; <strong>@kbubtk</strong> Instagram hesabını ve dijital içerik takvimini yönetir.</p>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-number">02</div>
+                    <h3>İletişim Birimi</h3>
+                    <p>Üniversite içi/dışı topluluklar, akademisyenler, konuşmacılar ve yeni üyelerle iletişimi koordine eder; etkinlik ve stant organizasyonlarını yürütür.</p>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-number">03</div>
+                    <h3>Sponsorluk Birimi</h3>
+                    <p>Etkinlikler, hackathonlar ve konferanslar için teknoloji firmaları ve yerel işletmelerle iş birlikleri kurar; kulüp projelerine kaynak sağlar.</p>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-number">04</div>
+                    <h3>Proje Birimi</h3>
+                    <p>Yazılım, Yapay Zeka, IoT, Siber Güvenlik ve ÜNİDES projelerini geliştirir; teknik eğitimler ve atölye çalışmalarının müfredatını hazırlar.</p>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-number">05</div>
+                    <h3>Etkinlik ve Eğitim Birimi</h3>
+                    <p>Teknik eğitimler, atölyeler, seminerler, konferanslar ve sosyal etkinliklerin planlanmasını ve saha yürütmesini koordine eder.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Links from Instagram Bio -->
+        <section class="bio-links container">
+            <div class="bio-links-card">
+                <div class="bio-links-header">
+                    <h2>@kbubtk Öne Çıkan Bağlantılar</h2>
+                    <p>Instagram sayfamızdaki güncel başvuru ve duyuru linklerine buradan doğrudan ulaşabilirsiniz.</p>
+                </div>
+                <div class="bio-links-grid">
+                    <a href="https://linktr.ee/kbubtk" target="_blank" rel="noopener" class="bio-link-item">
+                        <span>Toplu Bağlantılar</span>
+                        <strong>linktr.ee/kbubtk →</strong>
+                    </a>
+                    <a href="https://sca26.medi-asd.org/#about" target="_blank" rel="noopener" class="bio-link-item">
+                        <span>Uluslararası Konferans</span>
+                        <strong>SCA'26: Smart Cities &amp; Applications →</strong>
+                    </a>
+                    <a href="https://docs.google.com/forms/d/1Ce5pNzPJlw-cji5T5uG_U0rDiO3sgb1qvrheof7NXog/viewform" target="_blank" rel="noopener" class="bio-link-item">
+                        <span>Gönüllü Başvurusu</span>
+                        <strong>SCA'26 Görev Alma Formu →</strong>
+                    </a>
+                    <a href="https://forms.gle/RHRXjrQaWh916WyP8" target="_blank" rel="noopener" class="bio-link-item">
+                        <span>Ekibimize Katıl</span>
+                        <strong>Aktif Ekip Başvuru Formu →</strong>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -72,32 +169,29 @@
             <div class="contact-inner">
                 <div class="contact-info">
                     <h2>Bizimle İletişime Geçin</h2>
-                    <p>Sorularınız, önerileriniz veya işbirliği fikirleriniz için bize yazın. Topluluğumuzun bir parçası olun ve kentsel dönüşüme katkıda bulunun.</p>
-                    
+                    <p>Karabük Üniversitesi Bilişim Teknolojileri ve Yazılım Kulübü hakkında sorularınız, sponsorluk talepleriniz veya proje önerileriniz için bize yazın.</p>
+
                     <div class="social-links">
-                        <!-- <a href="#" class="social-icon" aria-label="Twitter">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
-                        </a>
-                        <a href="#" class="social-icon" aria-label="LinkedIn">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        </a> -->
-                        <a onclick="instagram()" class="social-icon" aria-label="Instagram">
+                        <a href="https://www.instagram.com/kbubtk/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram @kbubtk" title="Instagram @kbubtk">
                             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="https://linktr.ee/kbubtk" target="_blank" rel="noopener" class="social-icon" aria-label="Linktree" title="Linktree">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 3h-3v5.586L6.707 4.793 4.586 6.914 8.379 10.707H3v3h5.379l-3.793 3.793 2.121 2.121L10.5 15.828V21h3v-5.172l3.793 3.793 2.121-2.121-3.793-3.793H21v-3h-5.379l3.793-3.793-2.121-2.121L13.5 8.586V3z"/></svg>
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="contact-form">
                     <h2>Mesaj Gönderin</h2>
-                    <form action="#" method="POST">
+                    <form id="contactForm">
                         <div class="form-group">
-                            <input type="text" class="form-control" placeholder="AD SOYAD" required>
+                            <input type="text" id="contact_name" class="form-control" placeholder="AD SOYAD" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" class="form-control" placeholder="E-POSTA" required>
+                            <input type="email" id="contact_email" class="form-control" placeholder="E-POSTA" required>
                         </div>
                         <div class="form-group">
-                            <textarea class="form-control" placeholder="MESAJINIZ" required></textarea>
+                            <textarea id="contact_message" class="form-control" placeholder="MESAJINIZ" required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary">GÖNDER</button>
                     </form>
@@ -105,6 +199,17 @@
             </div>
         </section>
     </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-text">© 2026 KBÜ BTK — Karabük Üniversitesi Bilişim Teknolojileri ve Yazılım Kulübü.</div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/kbubtk/" target="_blank" rel="noopener">@kbubtk</a>
+                <a href="hackhathon/">Hackathon 2026</a>
+                <a href="login.html">Üye Girişi</a>
+            </div>
+        </div>
+    </footer>
 
     <script src="assets/js/events.js"></script>
     <script src="assets/js/web_functions.js"></script>

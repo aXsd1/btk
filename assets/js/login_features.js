@@ -1,3 +1,30 @@
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.innerText = message;
+    toast.style.position = 'fixed';
+    toast.style.top = '20px';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.padding = '15px 25px';
+    toast.style.borderRadius = '5px';
+    toast.style.color = '#fff';
+    toast.style.fontWeight = 'bold';
+    toast.style.zIndex = '9999';
+    toast.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+    toast.style.transition = 'opacity 0.3s, top 0.3s';
+    toast.style.opacity = '0';
+    toast.style.backgroundColor = type === 'success' ? '#28a745' : '#dc3545';
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => { toast.style.opacity = '1'; }, 10);
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.top = '0px';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const currentPath = window.location.pathname;
 
@@ -29,16 +56,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     const data = await response.json();
 
                     if (data.status === "success") {
-                        alert(data.message);
-                        window.location.href = "profile.php"; // Profil sayfasına yönlendir
+                        showToast(data.message, 'success');
+                        setTimeout(() => { window.location.href = "profile.php"; }, 1500); // Profil sayfasına yönlendir
                     } else {
-                        alert(data.message);
+                        showToast(data.message, 'error');
                         submitBtn.disabled = false;
                         submitBtn.innerText = originalText;
                     }
                 } catch (error) {
                     console.error("Login error:", error);
-                    alert("Bir hata oluştu, lütfen tekrar deneyin.");
+                    showToast("Bir hata oluştu, lütfen tekrar deneyin.", 'error');
                     submitBtn.disabled = false;
                     submitBtn.innerText = originalText;
                 }
@@ -78,16 +105,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     const data = await response.json();
                     
                     if (data.status === "success") {
-                        alert(data.message);
-                        window.location.href = "profile.php"; // Başarılı kayıttan sonra profile atar
+                        showToast(data.message, 'success');
+                        setTimeout(() => { window.location.href = "profile.php"; }, 1500); // Başarılı kayıttan sonra profile atar
                     } else {
-                        alert(data.message);
+                        showToast(data.message, 'error');
                         submitBtn.disabled = false;
                         submitBtn.innerText = originalText;
                     }
                 } catch (error) {
                     console.error("Register error:", error);
-                    alert("Bir hata oluştu, lütfen tekrar deneyin.");
+                    showToast("Bir hata oluştu, lütfen tekrar deneyin.", 'error');
                     submitBtn.disabled = false;
                     submitBtn.innerText = originalText;
                 }

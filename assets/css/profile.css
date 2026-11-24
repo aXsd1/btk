@@ -88,3 +88,168 @@
     display: inline-block;
     margin-top: 20px;
 }
+
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.badge.active-member {
+    background: #198754;
+}
+
+.badge.standard-member {
+    background: #6c757d;
+}
+
+.badge.dept {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.section-subtitle {
+    margin-bottom: 18px;
+    color: var(--color-teal-darker);
+    font-family: var(--font-heading);
+    font-size: 22px;
+}
+
+.section-hint {
+    color: var(--color-text-light);
+    font-size: 14px;
+}
+
+.profile-section {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid #ececec;
+}
+
+.profile-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.course-input-wrap input {
+    min-width: 240px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.schedule-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--border-radius-md);
+    border: 1px solid #e2e8f0;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    font-size: 13px;
+}
+
+.schedule-table th {
+    background: var(--color-teal-darker);
+    color: white;
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.schedule-table td {
+    border: 1px solid #e9ecef;
+    padding: 6px;
+    text-align: center;
+}
+
+.schedule-table td.hour-col {
+    background: #f8f9fa;
+    font-weight: 700;
+    color: var(--color-teal-darker);
+    white-space: nowrap;
+}
+
+.slot-cell {
+    cursor: pointer;
+    transition: var(--transition);
+    height: 40px;
+}
+
+.slot-cell.free {
+    background: #f0fdf4;
+}
+
+.slot-cell.free:hover {
+    background: #dcfce7;
+}
+
+.slot-free-text {
+    color: #15803d;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.75;
+}
+
+.slot-cell.busy {
+    background: #ffe4e6;
+}
+
+.slot-cell.busy:hover {
+    background: #fecdd3;
+}
+
+.slot-tag {
+    display: inline-block;
+    background: var(--color-coral);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.my-tasks-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.my-task-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--color-teal);
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+}
+
+.my-task-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.my-task-meta {
+    font-size: 13px;
+    color: var(--color-text-light);
+    margin-bottom: 8px;
+}
+
+.my-task-desc {
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+    .profile-header { flex-direction: column; text-align: center; }
+    .profile-details-grid { grid-template-columns: 1fr; }
+    .profile-badges { justify-content: center; }
+}
