@@ -386,7 +386,19 @@
     font-family: var(--font-heading);
     font-size: 18px;
     color: var(--color-teal-darker);
+    margin-bottom: 0;
+}
+
+.created-task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
     margin-bottom: 4px;
+}
+
+.created-task-header .btn {
+    flex-shrink: 0;
 }
 
 .mail-log-pill {

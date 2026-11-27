@@ -518,6 +518,7 @@ footer {
 
 /* Responsive */
 @media (max-width: 992px) {
+  .container {max-width: 100vw;}
   .hero h1 { font-size: 42px; }
   .events-grid { grid-template-columns: 1fr; }
   .about { flex-direction: column; align-items: flex-start; gap: 32px; padding: 40px; }

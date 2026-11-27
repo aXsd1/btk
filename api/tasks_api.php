@@ -176,8 +176,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'create') {
 
     $deptLabel = $department ? ($departments[$department] ?? $department) : 'Kulüp Geneli';
     $mailResults = [];
+    $sentCount = 0;
+    $failCount = 0;
 
-    $insAssign = $conn->prepare("INSERT INTO task_assignments (task_id, user_id, assigned_hours, formatted_range, email_sent, email_content) VALUES (?, ?, ?, ?, 1, ?)");
+    $insAssign = $conn->prepare("INSERT INTO task_assignments (task_id, user_id, assigned_hours, formatted_range, email_sent, email_content) VALUES (?, ?, ?, ?, ?, ?)");
     $uStmt = $conn->prepare("SELECT id, name, surname, email FROM users WHERE id = ?");
 
     foreach ($assignments as $uidRaw => $hoursArr) {
@@ -209,17 +211,126 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'create') {
         );
         $mailResults[] = $mailInfo;
 
+        $emailSentFlag = ($mailInfo['status'] === 'sent') ? 1 : 0;
+        if ($emailSentFlag === 1) {
+            $sentCount++;
+        } else {
+            $failCount++;
+        }
+
         $emailBody = $mailInfo['body'];
-        $insAssign->bind_param("iisss", $taskId, $uid, $hoursJson, $formattedRange, $emailBody);
+        $insAssign->bind_param("iissis", $taskId, $uid, $hoursJson, $formattedRange, $emailSentFlag, $emailBody);
         $insAssign->execute();
     }
     $uStmt->close();
     $insAssign->close();
 
+    $msg = $failCount === 0
+        ? "Görev oluşturuldu ve tahsis edilen üyelere ({$sentCount} kişi) e-posta bildirimi gönderildi."
+        : "Görev oluşturuldu. {$sentCount} e-posta gönderildi, {$failCount} e-posta gönderilemedi.";
+
     echo json_encode([
         'status' => 'success',
-        'message' => 'Görev oluşturuldu ve tahsis edilen üyelere saatlerine göre e-posta bildirimi gönderildi.',
+        'message' => $msg,
         'task_id' => $taskId,
+        'mails' => $mailResults,
+    ]);
+    $conn->close();
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'delete') {
+    $taskId = (int)($_POST['id'] ?? 0);
+    if ($taskId <= 0) {
+        $raw = file_get_contents('php://input');
+        $payload = json_decode($raw, true);
+        if (is_array($payload)) {
+            $taskId = (int)($payload['id'] ?? 0);
+        }
+    }
+
+    if ($taskId <= 0) {
+        echo json_encode(['status' => 'error', 'message' => 'Geçersiz görev ID.']);
+        $conn->close();
+        exit;
+    }
+
+    $tStmt = $conn->prepare("SELECT id, title, description, department, task_date, start_hour, end_hour FROM tasks WHERE id = ?");
+    $tStmt->bind_param("i", $taskId);
+    $tStmt->execute();
+    $tRes = $tStmt->get_result();
+    $taskRow = $tRes->fetch_assoc();
+    $tStmt->close();
+
+    if (!$taskRow) {
+        echo json_encode(['status' => 'error', 'message' => 'Görev bulunamadı.']);
+        $conn->close();
+        exit;
+    }
+
+    $aStmt = $conn->prepare("
+        SELECT ta.user_id, ta.formatted_range, u.name, u.surname, u.email
+        FROM task_assignments ta
+        JOIN users u ON u.id = ta.user_id
+        WHERE ta.task_id = ?
+    ");
+    $aStmt->bind_param("i", $taskId);
+    $aStmt->execute();
+    $aRes = $aStmt->get_result();
+    $assignedUsers = [];
+    while ($aRes && ($aRow = $aRes->fetch_assoc())) {
+        $assignedUsers[] = $aRow;
+    }
+    $aStmt->close();
+
+    $delStmt = $conn->prepare("DELETE FROM tasks WHERE id = ?");
+    $delStmt->bind_param("i", $taskId);
+    if (!$delStmt->execute()) {
+        echo json_encode(['status' => 'error', 'message' => 'Görev silinemedi.']);
+        $delStmt->close();
+        $conn->close();
+        exit;
+    }
+    $delStmt->close();
+
+    $deptLabel = $taskRow['department'] ? ($departments[$taskRow['department']] ?? $taskRow['department']) : 'Kulüp Geneli';
+    $mailResults = [];
+    $sentCount = 0;
+    $failCount = 0;
+
+    foreach ($assignedUsers as $u) {
+        $fullName = trim($u['name'] . ' ' . $u['surname']);
+        $mailInfo = btk_send_task_cancellation_mail(
+            $conn,
+            $taskId,
+            (int)$u['user_id'],
+            $u['email'],
+            $fullName,
+            $taskRow['title'],
+            $taskRow['task_date'],
+            $u['formatted_range'],
+            $deptLabel,
+            (string)($taskRow['description'] ?? '')
+        );
+        $mailResults[] = $mailInfo;
+        if ($mailInfo['status'] === 'sent') {
+            $sentCount++;
+        } else {
+            $failCount++;
+        }
+    }
+
+    if (count($assignedUsers) === 0) {
+        $msg = 'Görev silindi.';
+    } elseif ($failCount === 0) {
+        $msg = "Görev silindi ve görevli kullanıcılara ({$sentCount} kişi) iptal bildirimi e-posta ile gönderildi.";
+    } else {
+        $msg = "Görev silindi. {$sentCount} iptal e-postası gönderildi, {$failCount} e-posta gönderilemedi.";
+    }
+
+    echo json_encode([
+        'status' => 'success',
+        'message' => $msg,
         'mails' => $mailResults,
     ]);
     $conn->close();

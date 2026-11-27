@@ -167,6 +167,8 @@ function btk_send_assignment_mail(
     string $departmentLabel,
     string $description
 ): array {
+    require_once __DIR__ . '/mailer.php';
+
     $datePretty = btk_format_turkish_date($taskDate);
     $subject = "KBÜ BTK Görevlendirme: {$taskTitle} ({$datePretty})";
     $body = "Merhaba {$recipientName},\n\n"
@@ -181,13 +183,48 @@ function btk_send_assignment_mail(
     $body .= "\nMüsaitlik durumunuza göre belirlenen bu saatlerde görev yerinde/ekibinde bulunmanızı rica ederiz.\n\n"
            . "Saygılarımızla,\nKBÜ BTK Yönetim Kurulu";
 
-    $headers = "From: KBÜ BTK <noreply@kbubtk.local>\r\n"
-             . "Content-Type: text/plain; charset=UTF-8\r\n";
+    $esc = static function (string $val): string {
+        return htmlspecialchars($val, ENT_QUOTES, 'UTF-8');
+    };
+    $descHtml = '';
+    if (trim($description) !== '') {
+        $descHtml = '<tr>'
+            . '<td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;width:160px;vertical-align:top;">Açıklama</td>'
+            . '<td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#111827;">' . nl2br($esc($description)) . '</td>'
+            . '</tr>';
+    }
 
-    // Yerel XAMPP ortamında SMTP yoksa uyarı vermemesi için @mail kullanılır;
-    // her durumda mail_logs tablosuna tam içerik kaydedilir.
-    $phpMailResult = @mail($recipientEmail, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
-    $status = $phpMailResult ? 'sent' : 'logged_local';
+    $htmlBody = '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"></head>'
+        . '<body style="margin:0;padding:24px;background:#f3f4f6;font-family:Segoe UI,Arial,sans-serif;color:#111827;">'
+        . '<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;">'
+        . '<div style="background:#0f172a;color:#ffffff;padding:20px 24px;">'
+        . '<div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;">KBÜ BTK</div>'
+        . '<h2 style="margin:6px 0 0;font-size:20px;font-weight:600;">Yeni Görevlendirme Bildirimi</h2>'
+        . '</div>'
+        . '<div style="padding:24px;">'
+        . '<p style="margin:0 0 14px;font-size:15px;">Merhaba <strong>' . $esc($recipientName) . '</strong>,</p>'
+        . '<p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#374151;">'
+        . 'Karabük Üniversitesi Bilişim Teknolojileri ve Yazılım Kulübü (KBÜ BTK) tarafından size yeni bir görev tahsis edilmiştir.'
+        . '</p>'
+        . '<table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;">'
+        . '<tr><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;width:160px;">Görev</td><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#111827;font-weight:600;">' . $esc($taskTitle) . '</td></tr>'
+        . '<tr><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;">Birim</td><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#111827;">' . $esc($departmentLabel) . '</td></tr>'
+        . '<tr><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;">Tarih</td><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#111827;">' . $esc($datePretty) . '</td></tr>'
+        . '<tr><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;">Tahsis Edilen Saatler</td><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#1d4ed8;font-weight:700;">' . $esc($formattedRange) . '</td></tr>'
+        . $descHtml
+        . '</table>'
+        . '<p style="margin:18px 0 0;font-size:14px;line-height:1.6;color:#374151;">'
+        . 'Müsaitlik durumunuza göre belirlenen bu saatlerde görev yerinde/ekibinde bulunmanızı rica ederiz.'
+        . '</p>'
+        . '<p style="margin:18px 0 0;font-size:14px;color:#111827;">Saygılarımızla,<br><strong>KBÜ BTK Yönetim Kurulu</strong></p>'
+        . '</div>'
+        . '<div style="background:#f9fafb;padding:12px 24px;font-size:12px;color:#6b7280;border-top:1px solid #e5e7eb;">'
+        . 'Bu e-posta KBÜ BTK görevlendirme sistemi tarafından otomatik olarak gönderilmiştir.'
+        . '</div>'
+        . '</div></body></html>';
+
+    $sendResult = btk_smtp_send($recipientEmail, $recipientName, $subject, $body, $htmlBody);
+    $status = $sendResult['ok'] ? 'sent' : 'failed';
 
     $stmt = $conn->prepare("INSERT INTO mail_logs (task_id, user_id, recipient_email, recipient_name, subject, body, status) VALUES (?, ?, ?, ?, ?, ?, ?)");
     if ($stmt) {
@@ -203,5 +240,98 @@ function btk_send_assignment_mail(
         'body'            => $body,
         'formatted_range' => $formattedRange,
         'status'          => $status,
+        'error'           => $sendResult['error'],
+    ];
+}
+
+/**
+ * Silinen / iptal edilen görev için görevli üyeye iptal bildirimi e-postası gönderir ve mail_logs tablosuna kaydeder.
+ */
+function btk_send_task_cancellation_mail(
+    mysqli $conn,
+    int $taskId,
+    int $userId,
+    string $recipientEmail,
+    string $recipientName,
+    string $taskTitle,
+    string $taskDate,
+    string $formattedRange,
+    string $departmentLabel,
+    string $description
+): array {
+    require_once __DIR__ . '/mailer.php';
+
+    $datePretty = btk_format_turkish_date($taskDate);
+    $subject = "KBÜ BTK Görev İptali: {$taskTitle} ({$datePretty})";
+    $body = "Merhaba {$recipientName},\n\n"
+          . "Karabük Üniversitesi Bilişim Teknolojileri ve Yazılım Kulübü (KBÜ BTK) tarafından size daha önce tahsis edilen aşağıdaki görev iptal edilmiştir.\n\n"
+          . "Görev: {$taskTitle}\n"
+          . "Birim: {$departmentLabel}\n"
+          . "Tarih: {$datePretty}\n"
+          . "İptal Edilen Saatler: {$formattedRange}\n";
+    if (trim($description) !== '') {
+        $body .= "Açıklama: {$description}\n";
+    }
+    $body .= "\nİptal nedeniyle belirtilen saatlerde görev yerinde bulunmanıza gerek yoktur.\n\n"
+           . "Saygılarımızla,\nKBÜ BTK Yönetim Kurulu";
+
+    $esc = static function (string $val): string {
+        return htmlspecialchars($val, ENT_QUOTES, 'UTF-8');
+    };
+    $descHtml = '';
+    if (trim($description) !== '') {
+        $descHtml = '<tr>'
+            . '<td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;width:160px;vertical-align:top;">Açıklama</td>'
+            . '<td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#111827;">' . nl2br($esc($description)) . '</td>'
+            . '</tr>';
+    }
+
+    $htmlBody = '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"></head>'
+        . '<body style="margin:0;padding:24px;background:#f3f4f6;font-family:Segoe UI,Arial,sans-serif;color:#111827;">'
+        . '<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;">'
+        . '<div style="background:#7f1d1d;color:#ffffff;padding:20px 24px;">'
+        . '<div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#fecaca;">KBÜ BTK</div>'
+        . '<h2 style="margin:6px 0 0;font-size:20px;font-weight:600;">Görevlendirme İptal Bildirimi</h2>'
+        . '</div>'
+        . '<div style="padding:24px;">'
+        . '<p style="margin:0 0 14px;font-size:15px;">Merhaba <strong>' . $esc($recipientName) . '</strong>,</p>'
+        . '<p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#374151;">'
+        . 'Karabük Üniversitesi Bilişim Teknolojileri ve Yazılım Kulübü (KBÜ BTK) tarafından size daha önce tahsis edilen aşağıdaki görev <strong>iptal edilmiştir</strong>.'
+        . '</p>'
+        . '<table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;">'
+        . '<tr><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;width:160px;">Görev</td><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#111827;font-weight:600;">' . $esc($taskTitle) . '</td></tr>'
+        . '<tr><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;">Birim</td><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#111827;">' . $esc($departmentLabel) . '</td></tr>'
+        . '<tr><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;">Tarih</td><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#111827;">' . $esc($datePretty) . '</td></tr>'
+        . '<tr><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;">İptal Edilen Saatler</td><td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#b91c1c;font-weight:700;">' . $esc($formattedRange) . '</td></tr>'
+        . $descHtml
+        . '</table>'
+        . '<p style="margin:18px 0 0;font-size:14px;line-height:1.6;color:#374151;">'
+        . 'İptal nedeniyle belirtilen saatlerde görev yerinde bulunmanıza gerek yoktur.'
+        . '</p>'
+        . '<p style="margin:18px 0 0;font-size:14px;color:#111827;">Saygılarımızla,<br><strong>KBÜ BTK Yönetim Kurulu</strong></p>'
+        . '</div>'
+        . '<div style="background:#f9fafb;padding:12px 24px;font-size:12px;color:#6b7280;border-top:1px solid #e5e7eb;">'
+        . 'Bu e-posta KBÜ BTK görevlendirme sistemi tarafından otomatik olarak gönderilmiştir.'
+        . '</div>'
+        . '</div></body></html>';
+
+    $sendResult = btk_smtp_send($recipientEmail, $recipientName, $subject, $body, $htmlBody);
+    $status = $sendResult['ok'] ? 'sent' : 'failed';
+
+    $stmt = $conn->prepare("INSERT INTO mail_logs (task_id, user_id, recipient_email, recipient_name, subject, body, status) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    if ($stmt) {
+        $stmt->bind_param("iisssss", $taskId, $userId, $recipientEmail, $recipientName, $subject, $body, $status);
+        $stmt->execute();
+        $stmt->close();
+    }
+
+    return [
+        'recipient_email' => $recipientEmail,
+        'recipient_name'  => $recipientName,
+        'subject'         => $subject,
+        'body'            => $body,
+        'formatted_range' => $formattedRange,
+        'status'          => $status,
+        'error'           => $sendResult['error'],
     ];
 }

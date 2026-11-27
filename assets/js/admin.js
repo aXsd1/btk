@@ -596,19 +596,48 @@ async function loadCreatedTasks() {
 
     container.innerHTML = data.data.map(t => `
         <div class="created-task-card">
-            <h4>${escapeHtml(t.title)}</h4>
+            <div class="created-task-header">
+                <h4>${escapeHtml(t.title)}</h4>
+                <button type="button" class="btn btn-primary btn-sm" onclick="deleteTask(${Number(t.id)}, this)">Sil</button>
+            </div>
             <div class="muted-text">${escapeHtml(t.date_pretty)} • ${escapeHtml(t.time_range)} • ${escapeHtml(t.department_label)}</div>
             ${t.description ? `<p style="font-size:13px; margin-top:6px;">${escapeHtml(t.description)}</p>` : ''}
             <div style="margin-top:10px;">
                 ${t.assignments.map(a => `
                     <div class="mail-log-pill">
                         <strong>${escapeHtml(a.name + ' ' + a.surname)}</strong> (${escapeHtml(a.email)}) → <strong>${escapeHtml(a.formatted_range)}</strong>
-                        <div class="muted-text">Mail Durumu: Gönderildi / Kaydedildi</div>
+                        <div class="muted-text">Mail Durumu: ${Number(a.email_sent) === 1 ? 'Gönderildi' : 'Gönderilemedi'}</div>
                     </div>
                 `).join('')}
             </div>
         </div>
     `).join('');
+}
+
+async function deleteTask(id, btn) {
+    if (!confirm('Bu görevi silmek ve görevli kullanıcılara iptal e-postası göndermek istediğinize emin misiniz?')) return;
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Siliniyor...';
+    }
+    try {
+        const fd = new FormData();
+        fd.append('action', 'delete');
+        fd.append('id', id);
+        const res = await fetch('api/tasks_api.php', { method: 'POST', body: fd });
+        const data = await res.json();
+        alert(data.message);
+        if (data.status === 'success') {
+            loadCreatedTasks();
+        }
+    } catch (err) {
+        alert('Görev silinirken bir hata oluştu.');
+    } finally {
+        if (btn && document.body.contains(btn)) {
+            btn.disabled = false;
+            btn.textContent = 'Sil';
+        }
+    }
 }
 
 /* --- ETKİNLİK PAYLAŞIMI --- */
